@@ -1,44 +1,6 @@
-# AsyncMonpro
-
-AsyncMonpro is a modern, lightweight asynchronous task execution framework designed for Node.js, built with TypeScript. It simplifies handling asynchronous operations by providing powerful features for task scheduling, concurrency control, error handling, and priority queuing. Whether you're building web applications, microservices, or any backend system that requires advanced async task management, AsyncMonpro offers the tools you need to make your code more efficient and readable.
-
-## Features
-
-- **Task Scheduling**: Schedule tasks to run immediately, after a delay, or at specified intervals, offering fine-grained control over task execution timing.
-- **Concurrency Control**: Limit the number of tasks running concurrently to optimize resource utilization and prevent overload.
-- **Error Handling**: Robust mechanisms for catching and managing errors from asynchronous tasks, ensuring your application remains stable and reliable.
-- **Priority Queuing**: Prioritize tasks based on importance, ensuring critical operations are executed first.
-- **Advanced Features**: Includes support for task dependencies, rate limiting, automatic retries, and integrated logging for comprehensive task management and monitoring.
-
-## Usage
-Here's a simple example to get you started with AsyncMonpro:
-
-```
-   import { Scheduler, ConcurrencyController } from 'asyncmonpro';
-
-// Create a scheduler instance
-const scheduler = new Scheduler();
-
-// Schedule a task to run immediately
-scheduler.scheduleTask(() => console.log('Task runs immediately'));
-
-// Schedule a task to run after 2 seconds
-scheduler.scheduleTask(() => console.log('Task runs after 2 seconds'), 2000);
-
-// Create a concurrency controller with a limit of 3 concurrent tasks
-const concurrencyController = new ConcurrencyController(3);
-
-// Function to simulate asynchronous tasks
-const asyncTask = (name: string) => new Promise<void>((resolve) =>
-  setTimeout(() => {
-    console.log(`${name} completed`);
-    resolve();
-  }, 1000)
-);
-
-// Execute multiple tasks with concurrency control
-for (let i = 0; i < 5; i++) {
-  concurrencyController.executeTask(() => asyncTask(`Task ${i + 1}`), (error) => console.error(error));
-}
-
-```
+The Problem
+Every day, millions of designs sit trapped in Figma, Sketch, or even paper sketches - static, unclickable, and impossible to truly evaluate. The journey from design to working prototype takes days or weeks of developer time, costing companies billions annually. Meanwhile, 73% of products miss deadlines due to design-development handoff friction.
+Stakeholders approve static mockups only to reject the implementation ("that's not what I imagined"). Teams waste cycles on revisions because they couldn't test the real experience early. Worse, there's no central platform where creators can share live prototypes, get feedback, and discover what others have built - forcing everyone to reinvent the wheel.
+The Opportunity
+AI can now understand and code from any visual design in seconds. Combined with the rising demand for rapid prototyping and the no-code movement, we have a perfect storm opportunity. The market is massive: 27 million developers, 5 million designers, and every startup needing to validate ideas fast.
+DesignShip bridges this gap by transforming any design into shareable, interactive web pages instantly, while building a vibrant community platform where prototypes are discovered, forked, and improved. We're not just automating design-to-code - we're creating the GitHub for live prototypes.
